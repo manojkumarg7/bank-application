@@ -10,6 +10,7 @@
 | REQ-004 | — | — | unscheduled |
 | REQ-005 | — | — | unscheduled |
 | REQ-006 | — | — | unscheduled |
+| REQ-007 | — | — | unscheduled |
 | NFR-001 | — | — | unscheduled |
 | NFR-002 | — | — | unscheduled |
 | NFR-003 | — | — | unscheduled |

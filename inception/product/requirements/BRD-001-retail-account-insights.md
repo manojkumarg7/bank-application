@@ -1,16 +1,16 @@
-# BRD-001 — Retail account insights (transactions, fee discounts, interest)
+# BRD-001 — Retail account insights / Dashboard (transactions, fee discounts, interest)
 
 > Approval = the PO/BA human reviewing + merging this document's PR (Gate 1). No approval headers — GitHub records who approved what.
 
-|                  |                                                                                                                     |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **Author**       | BA persona (AI draft) with project stakeholder                                                                      |
-| **Source input** | `inception/product/inputs/2026-08-12-stakeholder-brief.md` (verbatim) + Discovery interview 2026-08-12 / 2026-08-13 |
-| **Related**      | EPIC-### (filled when stories are drafted after design)                                                             |
+|                  |                                                                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Author**       | BA persona (AI draft) with project stakeholder                                                                                                                                                      |
+| **Source input** | `inception/product/inputs/2026-08-12-stakeholder-brief.md` (verbatim) + Discovery interview 2026-08-12 / 2026-08-13; naming clarification `inception/product/inputs/2026-08-13-dashboard-naming.md` |
+| **Related**      | EPIC-### (filled when stories are drafted after design)                                                                                                                                             |
 
 ## 1. Business goal
 
-Give retail banking customers a single, clear web place to understand one of their deposit accounts: recent transaction history, applicable fee discount percentages, and the current interest rate — so they can check activity and account terms without contacting the bank or navigating multiple channels.
+Give retail banking customers a **Dashboard** — the post-login home on the web — that is a single, clear place to understand one of their deposit accounts: recent transaction history, applicable fee discount percentages, and the current interest rate — so they can check activity and account terms without contacting the bank or navigating multiple channels. “Dashboard” and “Account insights” name the same experience; v1 does not add a separate multi-widget home.
 
 ## 2. Actors
 
@@ -21,27 +21,28 @@ Give retail banking customers a single, clear web place to understand one of the
 
 ## 3. Workflows
 
-1. **View account insights** — Customer signs in on the web → sees their eligible deposit accounts → selects one account → views in one place: (a) transactions from the last 30 days (date, description, amount), (b) applicable fee discount percentages, (c) the current interest rate for that account → leaves when done (no money movement).
+1. **Open Dashboard (account insights)** — Customer signs in on the web → lands on the Dashboard (Account insights) → sees their eligible deposit accounts → selects one account → views in one place: (a) transactions from the last 30 days (date, description, amount), (b) applicable fee discount percentages, (c) the current interest rate for that account → leaves when done (no money movement).
 
 ## 4. Functional requirements
 
 > Each REQ is testable (pass/fail decidable), prioritized MoSCoW, and sourced (input file or named person).
 
-| ID      | Requirement                                                                                                                                                                    | Priority | Source                        |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ----------------------------- |
-| REQ-001 | An authenticated retail customer can see a list of their own eligible deposit accounts (checking and/or savings) and select exactly one account to view.                       | Must     | Stakeholder brief + interview |
-| REQ-002 | For the selected account, the customer can view transactions from the last 30 days; each transaction shows date, description, and amount.                                      | Must     | Stakeholder brief + interview |
-| REQ-003 | For the selected account, the customer can view applicable fee-related discount percentages (promotional or relationship discounts on fees).                                   | Must     | Stakeholder brief + interview |
-| REQ-004 | For the selected account, the customer can view the current interest rate that applies to that account.                                                                        | Must     | Stakeholder brief + interview |
-| REQ-005 | For the selected account, transaction history, fee discount percentages, and current interest rate are presented together in one place (one continuous view for that account). | Must     | Stakeholder brief + interview |
-| REQ-006 | A customer can only view accounts and related data that belong to them; other customers’ accounts are never shown.                                                             | Must     | Interview (security baseline) |
+| ID      | Requirement                                                                                                                                                                                                 | Priority | Source                        |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------- |
+| REQ-001 | An authenticated retail customer can see a list of their own eligible deposit accounts (checking and/or savings) and select exactly one account to view.                                                    | Must     | Stakeholder brief + interview |
+| REQ-002 | For the selected account, the customer can view transactions from the last 30 days; each transaction shows date, description, and amount.                                                                   | Must     | Stakeholder brief + interview |
+| REQ-003 | For the selected account, the customer can view applicable fee-related discount percentages (promotional or relationship discounts on fees).                                                                | Must     | Stakeholder brief + interview |
+| REQ-004 | For the selected account, the customer can view the current interest rate that applies to that account.                                                                                                     | Must     | Stakeholder brief + interview |
+| REQ-005 | For the selected account, transaction history, fee discount percentages, and current interest rate are presented together in one place (one continuous view for that account).                              | Must     | Stakeholder brief + interview |
+| REQ-006 | A customer can only view accounts and related data that belong to them; other customers’ accounts are never shown.                                                                                          | Must     | Interview (security baseline) |
+| REQ-007 | After successful sign-in, the retail customer lands on the Dashboard, which is the Account insights experience (capabilities in REQ-001–REQ-005); there is no separate v1 home with different capabilities. | Must     | 2026-08-13 dashboard naming   |
 
 ## 5. Non-functional requirements
 
 | ID      | Category    | Requirement (quantified or `TBD (owner)`)                                                                                                                    | Priority |
 | ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
 | NFR-001 | Channel     | The customer-facing experience for this feature is available in a web browser (desktop/laptop) in v1.                                                        | Must     |
-| NFR-002 | Security    | Access requires an authenticated retail-customer session; unauthenticated users cannot view account insights.                                                | Must     |
+| NFR-002 | Security    | Access requires an authenticated retail-customer session; unauthenticated users cannot view the Dashboard / account insights.                                | Must     |
 | NFR-003 | Performance | Time from selecting an account to showing transactions, discounts, and interest feels responsive. Target: `TBD (owner: stakeholder)` (e.g. under N seconds). | Should   |
 | NFR-004 | Clarity     | Discount percentages and interest rates are shown in plain language suitable for retail customers (no unexplained internal codes as the only label).         | Should   |
 
@@ -82,6 +83,13 @@ Give retail banking customers a single, clear web place to understand one of the
 - **Examples:** Pass — today’s transaction appears above last week’s. Fail — oldest appears first with no stated reason.
 - **Affects:** REQ-002
 
+### BR-001.6 Dashboard is Account insights
+
+- **Statement:** When the retail customer successfully signs in, the system must present the Dashboard, and that Dashboard must be the Account insights experience (REQ-001–REQ-005), not a different home with additional or fewer capabilities.
+- **Rationale:** Stakeholder naming decision 2026-08-13 — avoid a second product under the name Dashboard.
+- **Examples:** Pass — after sign-in, customer sees account chooser + insights. Fail — after sign-in, a different multi-widget home appears instead of Account insights.
+- **Affects:** REQ-007
+
 ## 7. Validations
 
 - Customer must be authenticated before account list or insights are shown (NFR-002).
@@ -112,7 +120,8 @@ Give retail banking customers a single, clear web place to understand one of the
 - Mobile app (native) experience
 - Transaction fields beyond date, description, and amount (e.g. running balance)
 - Interest calculation explainer / payment schedule (only current applicable rate)
-- Combined multi-account dashboard (customer picks one account at a time)
+- Combined multi-account overview (balances of all accounts on one home at once — customer still picks one account at a time)
+- A separate “Dashboard” product with capabilities beyond Account insights (balances widgets, promotions hub, etc.)
 
 ## 11. Open questions
 
