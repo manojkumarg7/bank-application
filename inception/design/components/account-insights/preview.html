@@ -1,0 +1,339 @@
+<!-- @dsCard group="Account insights" -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>account-insights preview</title>
+    <style>
+      /* Token values inlined so this file opens with no build step. */
+      :root {
+        --c-bg: #f4f7fa;
+        --c-surface: #ffffff;
+        --c-surface-muted: #e8eef4;
+        --c-border: #c5d0dc;
+        --c-text: #0f1c2e;
+        --c-text-muted: #5a6b7d;
+        --c-brand: #0b3d5c;
+        --c-accent: #0d7a6f;
+        --c-accent-muted: #d4efe9;
+        --c-danger: #9b1c1c;
+        --c-danger-muted: #fde8e8;
+        --c-focus-ring: #0d7a6f;
+        --f-sans: "Source Sans 3", "Segoe UI", sans-serif;
+        --fw-regular: 400;
+        --fw-semibold: 600;
+        --fw-bold: 700;
+        --t-sm: 0.875rem;
+        --t-md: 1rem;
+        --t-lg: 1.25rem;
+        --t-xl: 1.5rem;
+        --lh-normal: 1.5;
+        --s-2: 0.5rem;
+        --s-3: 0.75rem;
+        --s-4: 1rem;
+        --s-5: 1.5rem;
+        --s-6: 2rem;
+        --r-md: 0.5rem;
+        --shadow-sm: 0 1px 2px rgba(15, 28, 46, 0.08);
+        --control-height: 2.5rem;
+        --focus-ring: 0 0 0 3px var(--c-accent-muted);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--f-sans);
+        font-size: var(--t-md);
+        line-height: var(--lh-normal);
+        color: var(--c-text);
+        background: var(--c-bg);
+        padding: var(--s-6);
+      }
+
+      h1 {
+        font-size: var(--t-xl);
+        font-weight: var(--fw-bold);
+        color: var(--c-brand);
+        margin: 0 0 var(--s-5);
+      }
+
+      h2 {
+        font-size: var(--t-lg);
+        font-weight: var(--fw-semibold);
+        margin: 0 0 var(--s-3);
+      }
+
+      .state {
+        max-width: 40rem;
+        margin-bottom: var(--s-6);
+        padding: var(--s-5);
+        background: var(--c-surface);
+        border: 1px solid var(--c-border);
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .state-label {
+        font-size: var(--t-sm);
+        font-weight: var(--fw-semibold);
+        color: var(--c-text-muted);
+        margin-bottom: var(--s-4);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      label {
+        display: block;
+        font-size: var(--t-sm);
+        font-weight: var(--fw-semibold);
+        margin-bottom: var(--s-2);
+      }
+
+      select {
+        width: 100%;
+        height: var(--control-height);
+        border: 1px solid var(--c-border);
+        border-radius: var(--r-md);
+        padding: 0 var(--s-3);
+        font: inherit;
+        background: var(--c-surface);
+        color: var(--c-text);
+      }
+
+      select:focus-visible,
+      button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      select:disabled {
+        opacity: 0.6;
+      }
+
+      .block {
+        margin-top: var(--s-5);
+        padding-top: var(--s-4);
+        border-top: 1px solid var(--c-border);
+      }
+
+      .rate-value {
+        font-size: var(--t-xl);
+        font-weight: var(--fw-bold);
+        color: var(--c-brand);
+      }
+
+      .muted {
+        color: var(--c-text-muted);
+        font-size: var(--t-sm);
+      }
+
+      ul.plain {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      ul.plain li {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--s-4);
+        padding: var(--s-3) 0;
+        border-bottom: 1px solid var(--c-surface-muted);
+      }
+
+      .status {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--s-3);
+        padding: var(--s-4);
+        border-radius: var(--r-md);
+        background: var(--c-surface-muted);
+      }
+
+      .status.error {
+        background: var(--c-danger-muted);
+        color: var(--c-danger);
+      }
+
+      .status.loading {
+        background: var(--c-accent-muted);
+      }
+
+      .icon {
+        flex-shrink: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--t-sm);
+        font-weight: var(--fw-bold);
+      }
+
+      .spinner {
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 2px solid var(--c-border);
+        border-top-color: var(--c-accent);
+        border-radius: 50%;
+      }
+
+      button {
+        margin-top: var(--s-3);
+        height: var(--control-height);
+        padding: 0 var(--s-4);
+        border: 1px solid var(--c-brand);
+        border-radius: var(--r-md);
+        background: var(--c-brand);
+        color: var(--c-surface);
+        font: inherit;
+        font-weight: var(--fw-semibold);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- @state SCR-001/ST-01 -->
+    <section class="state" aria-label="ST-01 Default">
+      <div class="state-label">ST-01 Default</div>
+      <h1>Account insights</h1>
+      <label for="acct-01">Account</label>
+      <select id="acct-01">
+        <option selected>Everyday Checking ···1234</option>
+        <option>Primary Savings ···5678</option>
+      </select>
+      <div class="block">
+        <h2>Interest rate</h2>
+        <div class="rate-value">2.15% APY</div>
+        <p class="muted">Current rate for this account</p>
+      </div>
+      <div class="block">
+        <h2>Fee discounts</h2>
+        <ul class="plain">
+          <li><span>Monthly maintenance fee discount</span><strong>20%</strong></li>
+          <li><span>Wire fee discount</span><strong>10%</strong></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Transactions (last 30 days)</h2>
+        <ul class="plain">
+          <li>
+            <span>12 Aug 2026 · Grocery store</span><strong>−42.18</strong>
+          </li>
+          <li>
+            <span>10 Aug 2026 · Payroll deposit</span><strong>+2,450.00</strong>
+          </li>
+          <li>
+            <span>03 Aug 2026 · Utility payment</span><strong>−89.40</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- @state SCR-001/ST-02 -->
+    <section class="state" aria-label="ST-02 Loading">
+      <div class="state-label">ST-02 Loading</div>
+      <h1>Account insights</h1>
+      <label for="acct-02">Account</label>
+      <select id="acct-02" disabled>
+        <option selected>Everyday Checking ···1234</option>
+      </select>
+      <div class="block">
+        <div class="status loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Loading account details</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- @state SCR-001/ST-03 -->
+    <section class="state" aria-label="ST-03 Empty transactions">
+      <div class="state-label">ST-03 Empty transactions</div>
+      <h1>Account insights</h1>
+      <label for="acct-03">Account</label>
+      <select id="acct-03">
+        <option selected>Primary Savings ···5678</option>
+      </select>
+      <div class="block">
+        <h2>Interest rate</h2>
+        <div class="rate-value">3.40% APY</div>
+      </div>
+      <div class="block">
+        <h2>Fee discounts</h2>
+        <ul class="plain">
+          <li><span>Monthly maintenance fee discount</span><strong>15%</strong></li>
+        </ul>
+      </div>
+      <div class="block">
+        <h2>Transactions (last 30 days)</h2>
+        <div class="status" role="status">
+          <span class="icon" aria-hidden="true">i</span>
+          <span>[No transactions — empty copy TBD by BA]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- @state SCR-001/ST-04 -->
+    <section class="state" aria-label="ST-04 Empty discounts">
+      <div class="state-label">ST-04 Empty discounts</div>
+      <h1>Account insights</h1>
+      <label for="acct-04">Account</label>
+      <select id="acct-04">
+        <option selected>Everyday Checking ···1234</option>
+      </select>
+      <div class="block">
+        <h2>Interest rate</h2>
+        <div class="rate-value">0.05% APY</div>
+      </div>
+      <div class="block">
+        <h2>Fee discounts</h2>
+        <div class="status" role="status">
+          <span class="icon" aria-hidden="true">i</span>
+          <span>[No fee discounts — empty copy TBD by BA]</span>
+        </div>
+      </div>
+      <div class="block">
+        <h2>Transactions (last 30 days)</h2>
+        <ul class="plain">
+          <li>
+            <span>11 Aug 2026 · Card purchase</span><strong>−16.20</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- @state SCR-001/ST-05 -->
+    <section class="state" aria-label="ST-05 Error">
+      <div class="state-label">ST-05 Error</div>
+      <h1>Account insights</h1>
+      <label for="acct-05">Account</label>
+      <select id="acct-05">
+        <option selected>Everyday Checking ···1234</option>
+      </select>
+      <div class="block">
+        <div class="status error" role="alert">
+          <span class="icon" aria-hidden="true">!</span>
+          <div>
+            <div>Could not load account details</div>
+            <button type="button">Try again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- @state SCR-001/ST-06 -->
+    <section class="state" aria-label="ST-06 No eligible accounts">
+      <div class="state-label">ST-06 No eligible accounts</div>
+      <h1>Account insights</h1>
+      <div class="status" role="status">
+        <span class="icon" aria-hidden="true">i</span>
+        <span>[No eligible deposit accounts — message TBD by BA]</span>
+      </div>
+    </section>
+  </body>
+</html>
