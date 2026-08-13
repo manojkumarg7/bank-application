@@ -1,4 +1,4 @@
-# BRD-001 — Retail account insights / Dashboard (transactions, fee discounts, interest)
+# BRD-001 — Retail Dashboard (transactions, fee discounts, interest)
 
 > Approval = the PO/BA human reviewing + merging this document's PR (Gate 1). No approval headers — GitHub records who approved what.
 
@@ -10,18 +10,18 @@
 
 ## 1. Business goal
 
-Give retail banking customers a **Dashboard** — the post-login home on the web — that is a single, clear place to understand one of their deposit accounts: recent transaction history, applicable fee discount percentages, and the current interest rate — so they can check activity and account terms without contacting the bank or navigating multiple channels. “Dashboard” and “Account insights” name the same experience; v1 does not add a separate multi-widget home.
+Give retail banking customers a **Dashboard** — the post-login home on the web — that is a single, clear place to understand one of their deposit accounts: recent transaction history, applicable fee discount percentages, and the current interest rate — so they can check activity and account terms without contacting the bank or navigating multiple channels. (Also known historically as “Account insights”; the customer-facing name is Dashboard.) v1 does not add a separate multi-widget home.
 
 ## 2. Actors
 
 | Actor                   | Description                                                                                  | Needs                                                                                                                       |
 | ----------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Retail customer         | An authenticated individual who holds one or more checking or savings accounts with the bank | Select an account and clearly see its recent transactions, fee discount percentages, and current interest rate in one place |
+| Retail customer         | An authenticated individual who holds one or more checking or savings accounts with the bank | Open the Dashboard, select an account, and clearly see its recent transactions, fee discount percentages, and current interest rate |
 | Bank (system of record) | Existing banking systems that hold accounts, transactions, fee discounts, and interest rates | Supply accurate, up-to-date data for accounts the customer is allowed to see (integration details TBD)                      |
 
 ## 3. Workflows
 
-1. **Open Dashboard (account insights)** — Customer signs in on the web → lands on the Dashboard (Account insights) → sees their eligible deposit accounts → selects one account → views in one place: (a) transactions from the last 30 days (date, description, amount), (b) applicable fee discount percentages, (c) the current interest rate for that account → leaves when done (no money movement).
+1. **Open Dashboard** — Customer signs in on the web → lands on the Dashboard → sees their eligible deposit accounts → selects one account → views in one place: (a) transactions from the last 30 days (date, description, amount), (b) applicable fee discount percentages, (c) the current interest rate for that account → leaves when done (no money movement).
 
 ## 4. Functional requirements
 
@@ -33,16 +33,16 @@ Give retail banking customers a **Dashboard** — the post-login home on the web
 | REQ-002 | For the selected account, the customer can view transactions from the last 30 days; each transaction shows date, description, and amount.                                                                   | Must     | Stakeholder brief + interview |
 | REQ-003 | For the selected account, the customer can view applicable fee-related discount percentages (promotional or relationship discounts on fees).                                                                | Must     | Stakeholder brief + interview |
 | REQ-004 | For the selected account, the customer can view the current interest rate that applies to that account.                                                                                                     | Must     | Stakeholder brief + interview |
-| REQ-005 | For the selected account, transaction history, fee discount percentages, and current interest rate are presented together in one place (one continuous view for that account).                              | Must     | Stakeholder brief + interview |
+| REQ-005 | For the selected account, transaction history, fee discount percentages, and current interest rate are presented together in one place on the Dashboard (one continuous view for that account).             | Must     | Stakeholder brief + interview |
 | REQ-006 | A customer can only view accounts and related data that belong to them; other customers’ accounts are never shown.                                                                                          | Must     | Interview (security baseline) |
-| REQ-007 | After successful sign-in, the retail customer lands on the Dashboard, which is the Account insights experience (capabilities in REQ-001–REQ-005); there is no separate v1 home with different capabilities. | Must     | 2026-08-13 dashboard naming   |
+| REQ-007 | After successful sign-in, the retail customer lands on the Dashboard showing the capabilities in REQ-001–REQ-005; there is no separate v1 home with different capabilities.                                   | Must     | 2026-08-13 dashboard naming   |
 
 ## 5. Non-functional requirements
 
 | ID      | Category    | Requirement (quantified or `TBD (owner)`)                                                                                                                    | Priority |
 | ------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| NFR-001 | Channel     | The customer-facing experience for this feature is available in a web browser (desktop/laptop) in v1.                                                        | Must     |
-| NFR-002 | Security    | Access requires an authenticated retail-customer session; unauthenticated users cannot view the Dashboard / account insights.                                | Must     |
+| NFR-001 | Channel     | The Dashboard is available in a web browser (desktop/laptop) in v1.                                                                                          | Must     |
+| NFR-002 | Security    | Access requires an authenticated retail-customer session; unauthenticated users cannot view the Dashboard.                                                   | Must     |
 | NFR-003 | Performance | Time from selecting an account to showing transactions, discounts, and interest feels responsive. Target: `TBD (owner: stakeholder)` (e.g. under N seconds). | Should   |
 | NFR-004 | Clarity     | Discount percentages and interest rates are shown in plain language suitable for retail customers (no unexplained internal codes as the only label).         | Should   |
 
@@ -71,9 +71,9 @@ Give retail banking customers a **Dashboard** — the post-login home on the web
 
 ### BR-001.4 View-only
 
-- **Statement:** When using this feature, the customer must not be able to move money, make payments, or change interest rates or discounts.
+- **Statement:** When using the Dashboard, the customer must not be able to move money, make payments, or change interest rates or discounts.
 - **Rationale:** Product is informational for v1.
-- **Examples:** Pass — customer can read rate and history. Fail — transfer or “change rate” action is offered in this feature.
+- **Examples:** Pass — customer can read rate and history. Fail — transfer or “change rate” action is offered on the Dashboard.
 - **Affects:** REQ-002, REQ-003, REQ-004, REQ-005
 
 ### BR-001.5 Transaction sort order
@@ -83,16 +83,16 @@ Give retail banking customers a **Dashboard** — the post-login home on the web
 - **Examples:** Pass — today’s transaction appears above last week’s. Fail — oldest appears first with no stated reason.
 - **Affects:** REQ-002
 
-### BR-001.6 Dashboard is Account insights
+### BR-001.6 Dashboard is the only v1 home
 
-- **Statement:** When the retail customer successfully signs in, the system must present the Dashboard, and that Dashboard must be the Account insights experience (REQ-001–REQ-005), not a different home with additional or fewer capabilities.
-- **Rationale:** Stakeholder naming decision 2026-08-13 — avoid a second product under the name Dashboard.
-- **Examples:** Pass — after sign-in, customer sees account chooser + insights. Fail — after sign-in, a different multi-widget home appears instead of Account insights.
+- **Statement:** When the retail customer successfully signs in, the system must present the Dashboard with the capabilities in REQ-001–REQ-005, not a different home with additional or fewer capabilities.
+- **Rationale:** Stakeholder naming decision 2026-08-13 — one customer-facing name (Dashboard); avoid a second home under another label.
+- **Examples:** Pass — after sign-in, customer sees account chooser + rate, discounts, and transactions. Fail — after sign-in, a different multi-widget home appears instead.
 - **Affects:** REQ-007
 
 ## 7. Validations
 
-- Customer must be authenticated before account list or insights are shown (NFR-002).
+- Customer must be authenticated before the Dashboard account list or details are shown (NFR-002).
 - Account selection is required before account-specific transactions, discounts, and interest are shown (REQ-001 → REQ-002/003/004/005).
 - Selected account must be one of the customer’s eligible deposit accounts (BR-001.1, REQ-006).
 - Empty results: behaviour when there are no transactions in 30 days, or no applicable fee discounts, is `TBD (owner: stakeholder)` — see open questions (must still not invent data).
@@ -109,7 +109,7 @@ Give retail banking customers a **Dashboard** — the post-login home on the web
 | -------- | -------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | RISK-001 | Fee discount or interest data from source systems is missing, delayed, or labelled unclearly | Medium     | High — “applicable” percentages become wrong or unreadable | Confirm data owners before Delivery; NFR-004; open questions on empty/missing data      |
 | RISK-002 | “Last 30 days” interpreted differently (calendar days vs business days vs posted vs pending) | Medium     | Medium — history tests disagree with operations            | Stakeholder confirms rule before stories; BR-001.2 refined via change request if needed |
-| RISK-003 | Scope creep into transfers, cards, or mobile before v1 lands                                 | Medium     | High — delays the “one place” view                         | Out-of-scope list; change-request process for expansions                                |
+| RISK-003 | Scope creep into transfers, cards, or mobile before v1 lands                                 | Medium     | High — delays the Dashboard “one place” view               | Out-of-scope list; change-request process for expansions                                |
 
 ## 10. Out of scope
 
@@ -121,7 +121,7 @@ Give retail banking customers a **Dashboard** — the post-login home on the web
 - Transaction fields beyond date, description, and amount (e.g. running balance)
 - Interest calculation explainer / payment schedule (only current applicable rate)
 - Combined multi-account overview (balances of all accounts on one home at once — customer still picks one account at a time)
-- A separate “Dashboard” product with capabilities beyond Account insights (balances widgets, promotions hub, etc.)
+- A second home or hub with capabilities beyond this Dashboard (balances widgets, promotions hub, etc.)
 
 ## 11. Open questions
 
